@@ -8,7 +8,7 @@ Wynik jest rocznym scenariuszem skali, nie wyceną księgową, prognozą, oszaco
 
 Dane organizacji → wynik → pięć obszarów → metodologia i priory → kontakt w sprawie diagnozy lub wydruk/PDF.
 
-Dane: przychody i koszty roczne, średnioroczne FTE, roczna płaca brutto na etat, rotacja oraz własny szacunek klimatu 0–100. Nazwa jest opcjonalna, używana na wydruku. Pola początkowe to przykład. Dane nie są zapisywane ani wysyłane na serwer. Po odświeżeniu wraca przykład. Puste lub błędne dane wstrzymują wynik i możliwość wydruku z przycisku.
+Dane: przychody i koszty roczne, średnioroczne FTE, roczna płaca brutto na etat, rotacja oraz własny szacunek wskaźnika bezpieczeństwa psychologicznego (BP) w skali 0–100. „Klimat” to w kalkulatorze druga nazwa tej samej wartości (`safety` w API), a nie osobne pole ani wynik badania. Nazwa jest opcjonalna, używana na wydruku. Pola początkowe to przykład. Dane nie są zapisywane ani wysyłane na serwer. Po odświeżeniu wraca przykład. Puste lub błędne dane wstrzymują wynik i możliwość wydruku z przycisku.
 
 Kwota zależy od FTE, płacy, klimatu i deklarowanej rotacji. Przychód służy jako mianownik procentu, koszty do porównania z różnicą przychodów i kosztów. Kwoty nie należy ponownie odejmować od zysku.
 
@@ -26,7 +26,7 @@ Każdy koszt jest nadwyżką względem modelowego klimatu 100. Przy 100 nadwyżk
 
 [Instrukcja priory dla analityka](docs/PRIORY.md) opisuje wartości, uzasadnienie, źródła danych do aktualizacji i przykład obliczeń. Efekt mrożenia opisujemy na podstawie Kiewitz i in. (2016), Adamskiej (2016), z rozróżnieniem kontekstu badań Penneya (2016). Nie jest osobną pozycją pieniężną ani dodatkowym mnożnikiem rzekomo oszacowanym w tych badaniach.
 
-Przeliczniki pieniężne są autorskie. Końce krzywych przypisane w silniku do Ipsos × FNP mają status oczekujący na audyt źródła. Raport 2026 jest kontekstem, nie potwierdzoną kalibracją. Rotację trzeba podać: model przypisuje klimatowi część zadeklarowanych odejść firmy (z wagą 0,5), więc kwota rotacji rośnie proporcjonalnie do deklaracji. Model nie używa krajowej wartości odniesienia rotacji.
+Przeliczniki pieniężne są autorskie. [Audyt raportu Ipsos × FNP](docs/walidacja/audyt-raportu-ipsos-2026.md) porównuje parametry z opublikowaną prezentacją. Na przykład 72% dotyczy szukania winnego, a nie odsetka ukrytych błędów. Nie potwierdzono BP 41/100 jako średniej krajowej. Raport nie kalibruje kształtu krzywych ani wartości kosztów. Rotację trzeba podać: model przypisuje klimatowi część zadeklarowanych odejść firmy (z wagą 0,5), więc kwota rotacji rośnie proporcjonalnie do deklaracji. Model nie używa krajowej wartości odniesienia rotacji.
 
 Kod jest otwarty, aby umożliwić kontrolę. Nie stanowi to dowodu empirycznej trafności wyniku. Kontakt: pawel@mamcarz.com. Licencja MIT wraz z zastrzeżeniami w [LICENSE](LICENSE).
 
