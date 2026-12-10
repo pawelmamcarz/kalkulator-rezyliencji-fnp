@@ -14,7 +14,7 @@ export default function Methodology() {
 
       <h4>Jak dane stają się kwotą</h4>
       <ol>
-        <li>Klimat 0–100 jest przekształcany przez łagodne krzywe w modelowe wskaźniki, np. obawy przed błędami i stabilności zespołu. To nie są zmierzone odsetki pracowników.</li>
+        <li>„Klimat” to w kalkulatorze wskaźnik bezpieczeństwa psychologicznego (BP, 0–100). Ta sama wartość zasila krzywe, które opisują m.in. obawę przed błędem i stabilność zespołu. To nie są zmierzone odsetki pracowników.</li>
         <li>Wskaźniki łączą się z etatami i roczną płacą albo z częstością i kosztem zdarzeń.</li>
         <li>Od kosztu każdego obszaru odejmowany jest jego koszt przy klimacie 100/100. Ujemne różnice są zerowane. Punkt 100 to odniesienie matematyczne, nie obietnica organizacji bez kosztów.</li>
         <li>Model stosuje autorskie korekty nakładania się kosztów, powiązań między zjawiskami i rodzajów milczenia. Sumuje tylko rotację, błędy i wypalenie.</li>
@@ -24,7 +24,7 @@ export default function Methodology() {
         <summary>Najważniejsze założenia: wartości i uzasadnienie</summary>
         <dl className="prior-list">
           <dt>Reakcja na klimat: mnożnik stromości {fnpK}</dt>
-          <dd>Mnożnik {fnpK} łagodzi zmianę wskaźników zachowań po przesunięciu suwaka. Jest wyborem autora, podobnie jak kształt i położenie krzywych. Model korzysta ze środkowej części krzywych, więc nie osiąga ich wartości końcowych. Część parametrów odpowiada liczbom z raportu Ipsos × FNP, część nie ma w nim potwierdzenia dla tego samego pytania. Raport nie potwierdza kształtu krzywych ani kwot. Do weryfikacji potrzebne są pełne tabele, definicja skali i porównywalne pomiary klimatu i zachowań w wielu zespołach. Historię współczynnika opisujemy w instrukcji dla analityka.</dd>
+          <dd>Mnożnik {fnpK} łagodzi zmianę wskaźników zachowań po przesunięciu suwaka BP. Nie stosujemy go do osobnej krzywej milczenia automatycznego (która zachowuje stromość 0,06). Wartość mnożnika jest wyborem autora, podobnie jak kształt i położenie krzywych. Model korzysta ze środkowej części krzywych, więc nie osiąga ich wartości końcowych. Część parametrów odpowiada liczbom z raportu Ipsos × FNP, część nie ma w nim potwierdzenia dla tego samego pytania: 72% oznacza szukanie winnego, nie ukrywanie błędów. Raport nie potwierdza kształtu krzywych ani kwot. Do weryfikacji potrzebne są pełne tabele, definicja skali i porównywalne pomiary klimatu i zachowań w wielu zespołach. Historię współczynnika opisujemy w instrukcji dla analityka.</dd>
           <dt>Rotacja: część odejść z firmy, z wagą {number(TURNOVER_CLIMATE_WEIGHT)}</dt>
           <dd>Model przypisuje klimatowi część zadeklarowanych odejść. Ta część wynika z krzywej stabilności zespołu: to udział modelowej rotacji ponad jej poziom przy klimacie 100/100. Do kwoty wchodzi z wagą {number(TURNOVER_CLIMATE_WEIGHT)}: etaty × zadeklarowana rotacja × waga × ta część × koszt zastąpienia, z autorskim wzmocnieniem, gdy model zakłada, że pracownicy nie mogą skutecznie zgłaszać problemów. Przy rotacji 0% albo klimacie 100/100 kwota wynosi zero. Waga i krzywa są autorskie; deklaracja nie dowodzi przyczyny odejść. Raport opisuje deklarowaną stabilność zespołów, a nie zmierzoną stopę rotacji ani odsetek odejść spowodowanych klimatem. Używamy rotacji podanej przez Ciebie, bez krajowej wartości odniesienia.</dd>
           <dt>Zastąpienie pracownika: 0,75 rocznej płacy brutto</dt>
@@ -54,7 +54,7 @@ export default function Methodology() {
 
       <details>
         <summary>Co obejmuje zakres symulacji (P10–P90)</summary>
-        <p>Wykonujemy 2000 powtarzalnych losowań mnożników trzech kosztów. Rozkład jest lognormalny, z odchyleniem w skali logarytmicznej 0,35 dla błędów oraz 0,25 dla rotacji i wypalenia. Wagi wspólnego szoku wynoszą 0,5, co daje korelację 0,25 między normalnymi szokami przed przekształceniem.</p>
+        <p>Wykonujemy 2000 powtarzalnych losowań mnożników trzech kosztów. Rozkład jest lognormalny, z odchyleniem w skali logarytmicznej 0,35 dla błędów oraz 0,25 dla rotacji i wypalenia. Waga wspólnego szoku wynosi 0,5, co daje korelację 0,25 między normalnymi szokami przed przekształceniem. Stałe ziarno i kolejność losowań opisuje instrukcja dla analityka.</p>
         <p>Rozrzut i zależność są założeniami autora. Zakres nie uwzględnia wszystkich niepewności: nie losuje oceny klimatu, kształtu krzywych ani definicji kosztów. Zmiana przychodu nie zmienia kosztu ani zakresu, tylko procent przychodów. Weryfikacja rozrzutu wymaga danych o kosztach w wielu okresach lub organizacjach.</p>
       </details>
 
