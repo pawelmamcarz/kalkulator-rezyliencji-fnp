@@ -76,7 +76,8 @@ export function governancePenalty(employees, levels) {
 }
 
 // Continuous hierarchy depth of a full tree with `employees` people and the
-// given span: log_s(employees × (s − 1) + 1) − 1, at least 1. The cost path
+// given span: log_s(employees × (s − 1) + 1) − 1, at least 1. This models
+// transitions, not tiers: at span 7, a tree of 57 people has 3 tiers and 2 transitions. The cost path
 // uses this value. Rounding it up first (the former Math.ceil) made totals
 // jump with headcount: 400 → 401 FTE moved the Silence Tax total by +4.4%.
 export function estimateLevelsExact(employees, spanOfControl) {
