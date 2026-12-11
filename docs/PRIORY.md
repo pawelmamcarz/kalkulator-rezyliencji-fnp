@@ -22,6 +22,12 @@ Przejrzeliśmy raport Ipsos × FNP i jego wykresy. Nie otrzymaliśmy pełnych ta
 
 Przychód jest mianownikiem procentu sumy publicznej. Koszty działalności służą marży w interfejsie, nie wyznaczają kwoty modelu. `totalTaxFull` oraz pole `full` kanałów zawierają również obszary wyłączone: nie używaj ich jako sumy publicznej. Odczytuj `costs.totalTax`, komponenty z `inHeadline: true` albo pole `base` kanałów (kwota w sumie; `excluded` to kwota poza sumą).
 
+## Hierarchia: inspiracja, nie kalibracja
+
+[Williamson (1967)](https://doi.org/10.1086/259258) badał optymalną głębokość hierarchii. Jego α oznacza część intencji przełożonego spełnioną przez podwładnego (s. 127, za [van der Mandele i van Witteloostuijn 2015, § 2](https://doi.org/10.1007/s10588-015-9190-0)). Przy stałym α wierność po n−1 przejściach między n szczeblami wynosi α^(n−1). To wynik modelu teoretycznego, nie pomiar.
+
+Silence Tax zapożycza mechanizm mnożenia wierności na kolejnych przejściach. Powiązanie α z BP (klimatem), osobne kanały w górę i w dół, filtrowanie złych wiadomości oraz przeliczniki z przychodów i płac na złote są autorskimi założeniami. Moduł nie wyznacza optymalnej głębokości ani nie odtwarza kosztu oszacowanego przez Williamsona. W wersji pełnej moduł wchodzi do sumy; w publicznym wyniku FNP jest poza sumą.
+
 ## Parametry mające wpływ na sumę
 
 | Założenie | FNP | Powód przyjęcia i podstawa zmiany |
