@@ -74,6 +74,21 @@ describe("FNP public calculator contract", () => {
     expect(FNP_PROBLEM_DIST.find((d) => d.id === "major").count).toBeLessThan(0.1);
   });
 
+  it("hierarchy depth changes its excluded scenario but not FNP amounts or the simulation", () => {
+    const input = {
+      employees: 500, avgSalary: 90_000, revenue: 100_000_000,
+      costs: 92_000_000, turnoverPct: 16, safety: 41,
+    };
+    const shallow = computeFnpAnalysis({ ...input, hierarchyLevels: 1 }, { iterations: 50 });
+    const deep = computeFnpAnalysis({ ...input, hierarchyLevels: 5 }, { iterations: 50 });
+    const hierarchy = (analysis) => analysis.costs.components.find(({ id }) => id === "hierarchy");
+    expect(hierarchy(shallow).inHeadline).toBe(false);
+    expect(hierarchy(deep).inHeadline).toBe(false);
+    expect(hierarchy(deep).value).toBeGreaterThan(hierarchy(shallow).value);
+    expect(deep.costs.totalTax).toBe(shallow.costs.totalTax);
+    expect(deep.valuation.total).toEqual(shallow.valuation.total);
+  });
+
   it("default firm: headline is exactly errors + turnover + burnout and stays at or under 5%", () => {
     const costs = computeCosts(FNP_DEFAULTS);
     const value = (id) => costs.components.find((c) => c.id === id).value;
