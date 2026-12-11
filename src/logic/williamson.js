@@ -1,10 +1,11 @@
 import { sigmoid } from './sigmoid.js';
 
 // ── Williamson hierarchy filtering - INSPIRED, not measured ──
-// Williamson (1967, "Hierarchical Control & Optimum Firm Size") modelled α^n
-// as a fidelity coefficient: the fraction of an information signal surviving
-// n hierarchical layers. It is dimensionless, in [0,1], and Williamson never
-// published an empirical α tied to psychological safety. The endogenization
+// Williamson (1967, "Hierarchical Control and Optimum Firm Size") defines α
+// as the fraction of a superior's intentions fulfilled by a subordinate.
+// With n layers and constant α the model compounds it over n−1 transitions
+// (see van der Mandele & van Witteloostuijn, 2015, §2, DOI 10.1007/s10588-015-9190-0).
+// The engine uses its own depth convention and no empirical α tied to BP. The endogenization
 // α(safety) below - α↑ in [0.55, 0.95], α↓ in [0.70, 0.98] - is a structural
 // hypothesis introduced in this work (rozprawa §3, H2). The cost-channel
 // translation in modules.js carries an additional pair of author-assigned
