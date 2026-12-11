@@ -292,7 +292,7 @@ function _rawModules(safety, ctx) {
   const complianceRiskCost = revenue * 0.005 * (1 - mv("procedureUse")); // AUTHOR'S EXTENSION
 
   // ── Williamson hierarchy module - HEURISTIC, not direct measurement ──
-  // Williamson's α^n is a fidelity coefficient (probability in [0,1]). It is
+  // Compounded α over the model's depth is a fidelity coefficient in [0,1]. It is
   // dimensionally NOT a wage multiplier. The two scalars below - 0.005 of
   // revenue (bottom-up) and 0.15 of payroll × 0.20 distortion (top-down) -
   // carry the actual magnitude. They are author-assigned conversions from
@@ -453,7 +453,7 @@ function _computeCostsAggregate(rawParams, org) {
     { id: "help",       confidenceTier: "B", label: "Deficyt proszenia o pomoc",       labelEn: "Help-seeking deficit",        value: helpDeficitCost,      icon: "🆘", color: "#0284c7" },
     { id: "leader",     confidenceTier: "C", label: "Milczenie liderów",               labelEn: "Leader silence",              value: leaderSilenceCost,    icon: "👔", color: "#be185d" },
     { id: "compliance", confidenceTier: "B", label: "Ślepota proceduralna",            labelEn: "Procedure blindness",         value: complianceRiskCost,   icon: "📋", color: "#475569" },
-    { id: "hierarchy",  confidenceTier: "C", label: "Straty kontroli Williamson",        labelEn: "Williamson control loss",     value: hierarchyLossCost,    icon: "🏢", color: "#7c3aed",
+    { id: "hierarchy",  confidenceTier: "C", label: "Straty kontroli w hierarchii (scenariusz)", labelEn: "Hierarchy control loss (scenario)",     value: hierarchyLossCost,    icon: "🏢", color: "#7c3aed",
       sub: `α↑=${alphaFromSafety(safety).toFixed(2)} α↓=${alphaDown(safety).toFixed(2)}, ${levelsShown}L, info↑${(infoLoss * 100).toFixed(0)}% dir↓${(dirLoss * 100).toFixed(0)}%` },
     { id: "governance", confidenceTier: "B", label: "Governance + oportunizm (TCE)",   labelEn: "Governance + opportunism (TCE)", value: governanceOverhead, icon: "⚖️", color: "#0e7490",
       sub: `penalty=${govPenalty.toFixed(1)}x, s*=${sOpt} vs s=${actualSpan}, opp=${(opportunismRate * 100).toFixed(0)}%` },
