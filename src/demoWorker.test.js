@@ -6,6 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 import worker from "../demo/src/worker.js";
 import { LIMITS, handleMapa, validateDemoInput } from "../demo/src/app.js";
 import { MIN_TEAM_SIZE } from "../scripts/jev-diagnoza.lib.js";
+import { moderateQuestions } from "../demo/src/questions.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const migrationsDir = path.join(root, "demo/migrations");
@@ -160,5 +161,22 @@ describe("demo worker entry", () => {
   it("exports only the default handler (workerd rejects other named exports)", async () => {
     const mod = await import("../demo/src/worker.js");
     expect(Object.keys(mod)).toEqual(["default"]);
+  });
+});
+
+describe("speaker question moderation", () => {
+  it("keeps the newest approved questions, the ones on screen, in the moderator queue", async () => {
+    const db = new DatabaseSync(":memory:");
+    db.exec(migration);
+    for (let i = 0; i < 120; i++) {
+      db.prepare("INSERT INTO questions(id, question, created, sender, approved) VALUES (?, ?, ?, 's', 1)").run(`a${i}`, `zatwierdzone ${i}`, i);
+    }
+    db.prepare("INSERT INTO questions(id, question, created, sender) VALUES ('p0', 'starsze', 500, 's'), ('p1', 'nowsze', 501, 's')").run();
+    const DB = { prepare: (sql) => ({ all: async () => ({ results: db.prepare(sql).all() }) }) };
+    const MOD_CODE = "haslo-moderatora";
+    const res = await moderateQuestions(new Request("https://demo.test/api/pytania-mod", { headers: { "X-Rotunda-Mod": MOD_CODE } }), { DB, MOD_CODE });
+    const ids = (await res.json()).questions.map((q) => q.id);
+    expect(ids.slice(0, 2)).toEqual(["p0", "p1"]);
+    expect(ids).toContain("a119");
   });
 });
