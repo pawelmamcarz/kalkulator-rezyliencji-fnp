@@ -36,6 +36,7 @@ Starters (id: text):
 - `zarzad`: „Do zarządu nie dociera, że…”
 - `odejscie`: „Odchodząc z firmy, powiem, że…”
 - `wolne`: „Nie mówię o tym głośno, bo…”
+- `zgloszenie`: „Kiedy widzę błąd w pracy, najtrudniej mi powiedzieć…”
 
 Causes (ids from `scripts/jev-diagnoza.lib.js`): `lek` „Lęk przed konsekwencjami”, `bezsens` „Nic się nie zmieni”, `brak_kanalu` „Brak kanału lub czasu”, `lojalnosc` „Ochrona innych”.
 Areas: the five FNP areas from `AREAS` plus `brak`.
