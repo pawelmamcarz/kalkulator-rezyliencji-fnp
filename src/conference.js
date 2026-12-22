@@ -1,8 +1,8 @@
-// Zapowiedź konferencji FNP. Gdy registrationUrl ma wartość null, baner nie pokazuje linku.
+// Notka o konferencji FNP, która się odbyła. Gdy programUrl ma wartość null, notka nie pokazuje linku.
 export const CONFERENCE = {
   date: "19 listopada 2026",
-  name: "Safe Space Summit 2026, PKO Rotunda w Warszawie i online",
-  registrationUrl: "https://www.noweprzestrzenie.pl/safe-space-summit-2026",
+  summary: "odbył się Safe Space Summit 2026, w PKO Rotundzie w Warszawie i online.",
+  programUrl: "https://www.noweprzestrzenie.pl/safe-space-summit-2026",
 };
 
 export default CONFERENCE;

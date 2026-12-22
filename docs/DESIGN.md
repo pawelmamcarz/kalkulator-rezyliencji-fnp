@@ -15,7 +15,7 @@ Instrumentem jest zdanie. Gość wybiera zdanie, które brzmi jak jego firma, i 
 | `--voice` | #ff511f | wyłącznie koszt: wypełnienie koła | nie jest tłem tekstu ani tekstem (na bieli 3,26:1) |
 | `--safe` | #87daf4 | obrys koła przy klimacie 0, znaczniki Safe Space | 1,57:1, element dekoracyjny z tekstowym odpowiednikiem |
 | `--safe-surface` | #eaf8fc | jasne tło stopki | czarny tekst 19,33:1, tekst drugiego planu 4,96:1 |
-| `--sand` | #f6d087 | ciche tło (zapowiedź konferencji) | czarny tekst 14,29:1 |
+| `--sand` | #f6d087 | ciche tło (notka o konferencji) | czarny tekst 14,29:1 |
 | `--muted` | #5d6c7b | tekst drugiego planu | 5,39:1 na bieli |
 | `--hairline` | #d9d9d9 | obramowania pól, separatory list | nie dla tekstu |
 

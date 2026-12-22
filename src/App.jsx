@@ -24,7 +24,7 @@ export default function App() {
   const analysis = useCostCalculation(params);
   const modelParams = { ...params, safety: scenarioSafety(params) };
   // Visitors from the conference QR (?konferencja) are already at the event,
-  // so they do not see the conference announcement. Everything else is shared.
+  // so they do not see the note about it. Everything else is shared.
   const conference = useConferenceMode();
   useOpenDetailsOnHash();
 
