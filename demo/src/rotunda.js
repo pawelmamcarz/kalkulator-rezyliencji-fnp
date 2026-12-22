@@ -61,8 +61,10 @@ export const minN = () => ({ share: ROTUNDA.minShareN, role: ROTUNDA.minRoleSize
 export const MOD_HEADERS = { mod: "X-Rotunda-Mod" };
 // A shorter MOD_CODE is treated as not configured: a weak secret never authenticates.
 export const MOD_CODE_MIN = 12;
-// Typed by the moderator (and sent by the admin panel) to clear all entries.
+// Clears the game entries only; sent by the Foundation's admin panel.
 export const RESET_CONFIRM = "USUN WPISY";
+// Typed on the moderation page: entries and also the speaker questions.
+export const RESET_ALL_CONFIRM = "USUN WPISY I PYTANIA";
 
 const BOOTH = "`odpowiedz` to dokończenie zdania wpisane przez uczestnika konferencji na stoisku. Za zgodą autora może pojawić się jako cytat na wspólnym ekranie.";
 
@@ -402,10 +404,12 @@ export async function handleModeracja(request, env, now = () => new Date()) {
 
   if (Object.hasOwn(body, "action")) {
     if (body.action !== "reset") return json({ error: "Nieznana akcja." }, 400);
-    if (body.confirm !== RESET_CONFIRM) return json({ error: `Aby usunąć wszystkie wpisy, wyślij confirm: "${RESET_CONFIRM}".` }, 400);
-    // One batch (one transaction): either all three tables are cleared or none.
-    const done = await env.DB.batch(RESET_TABLES.map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
-    return json({ ok: true, deleted: Object.fromEntries(RESET_TABLES.map((t, i) => [t, done?.[i]?.meta?.changes ?? 0])) });
+    if (body.confirm !== RESET_CONFIRM && body.confirm !== RESET_ALL_CONFIRM) return json({ error: `Aby usunąć wszystkie wpisy, wyślij confirm: "${RESET_CONFIRM}".` }, 400);
+    // Questions go only when the confirmation names them.
+    const tables = body.confirm === RESET_ALL_CONFIRM ? [...RESET_TABLES, "questions"] : RESET_TABLES;
+    // One batch (one transaction): either all of these tables are cleared or none.
+    const done = await env.DB.batch(tables.map((t) => env.DB.prepare(`DELETE FROM ${t}`)));
+    return json({ ok: true, deleted: Object.fromEntries(tables.map((t, i) => [t, done?.[i]?.meta?.changes ?? 0])) });
   }
 
   if (typeof body.id !== "string" || !body.id) return json({ error: "Brak identyfikatora wpisu." }, 400);

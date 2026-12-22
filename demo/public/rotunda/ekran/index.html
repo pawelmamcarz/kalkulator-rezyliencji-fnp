@@ -130,7 +130,7 @@ footer b { color: var(--ink); font-weight: 600; }
       <div class="logos">
         <img src="../img/fnp-logo-black.png" alt="Fundacja Nowe Przestrzenie">
         <img class="summit" src="../img/summit-logo-black.png" alt="Safe Space Summit '26">
-        <span>Rotunda, 19 listopada 2026</span>
+        <span>Rotunda, po konferencji 19.11.2026</span>
       </div>
       <h1>Mapa milczenia Rotundy</h1>
       <div class="sub">Czego nie powiedziałeś / powiedziałaś w tym miesiącu? Wpisy chętnych uczestników, bez imion, ocenione przez Jev.</div>
@@ -396,6 +396,8 @@ function setQuote(html, meta, cls, stamp) {
   play("quote", () => M.animate(parts, { opacity: 0, y: -16 }, { duration: 0.3, ease: "easeIn" }))
     .then(() => { if (turn === quoteTurn) play("quote", arrive); });
 }
+// The server sends no role for quotes from a suppressed role group.
+const quoteMeta = (q) => `${q.rola && ROLES[q.rola] ? `<span>${ROLES[q.rola]}</span>` : ""}${q.topCause && CAUSES[q.topCause] ? `<span class="cause">${CAUSES[q.topCause]}</span>` : ""}`;
 function showNextQuote() {
   const dots = $("dots");
   if (!quotes.length) {
@@ -406,16 +408,20 @@ function showNextQuote() {
   }
   qIndex = (qIndex + 1) % quotes.length;
   const q = quotes[qIndex];
-  // The server sends no role for quotes from a suppressed role group.
-  const meta = `${q.rola && ROLES[q.rola] ? `<span>${ROLES[q.rola]}</span>` : ""}${q.topCause && CAUSES[q.topCause] ? `<span class="cause">${CAUSES[q.topCause]}</span>` : ""}`;
   // A quote is at most about 240 characters (longest card + 200).
-  setQuote(`„${esc(q.text)}”`, meta, q.text.length > 200 ? "xlong" : q.text.length > 120 ? "long" : "", "Cytat z wpisu");
+  setQuote(`„${esc(q.text)}”`, quoteMeta(q), q.text.length > 200 ? "xlong" : q.text.length > 120 ? "long" : "", "Cytat z wpisu");
   dots.innerHTML = quotes.length > 1 ? quotes.map((_, i) => `<i class="${i === qIndex ? "on" : ""}"></i>`).join("") : "";
 }
 function setQuotes(list) {
   const next = Array.isArray(list) ? list : [];
   const same = next.length === quotes.length && next.every((q, i) => q.id === quotes[i].id);
-  if (same && qTimer) return;
+  if (same && qTimer) {
+    // Same quotes, but the server may have added or withdrawn a role label since.
+    const before = quotes[qIndex] && quoteMeta(quotes[qIndex]);
+    quotes = next;
+    if (quotes[qIndex] && quoteMeta(quotes[qIndex]) !== before) $("q-meta").innerHTML = quoteMeta(quotes[qIndex]);
+    return;
+  }
   quotes = next; qIndex = -1;
   clearInterval(qTimer);
   showNextQuote();

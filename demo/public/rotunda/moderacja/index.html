@@ -73,9 +73,10 @@ footer a { color: var(--ink); }
     <img class="logo" src="../img/fnp-logo-black.png" width="131" height="36" alt="Fundacja Nowe Przestrzenie">
     <span>Mapa milczenia · Rotunda</span>
   </div>
-</header><p><a href="/rotunda/pytania/?moderacja">Moderuj pytania do prelegentów</a></p>
+</header>
 <main>
   <div class="credit">Rotunda, prototyp</div>
+  <p><a href="/rotunda/pytania/?moderacja">Moderuj pytania do prelegentów</a></p>
   <h1>Moderacja <span class="count" id="count" data-zero="true" aria-label="liczba wpisów do moderacji">0</span></h1>
 
   <div class="rule">
@@ -101,12 +102,12 @@ footer a { color: var(--ink); }
   </section>
 
   <details class="before" id="before" hidden>
-    <summary>Przed wydarzeniem</summary>
+    <summary>Czyszczenie po konferencji</summary>
     <form class="body" id="reset" autocomplete="off">
-      <p>W bazie: <span class="n" id="entries">–</span>. Ten przycisk usuwa wszystkie wpisy, oceny i cytaty, także te na ekranie. Służy do wyczyszczenia wpisów testowych przed konferencją. Nie da się tego cofnąć.</p>
-      <label for="in-confirm">Aby potwierdzić, wpisz: USUN WPISY</label>
+      <p>W bazie: <span class="n" id="entries">–</span>. Ten przycisk usuwa wszystkie wpisy, oceny i cytaty, także te na ekranie, oraz wszystkie pytania do prelegentów, także zatwierdzone. Konferencja odbyła się 19 listopada 2026. Nie da się tego cofnąć.</p>
+      <label for="in-confirm">Aby potwierdzić, wpisz: USUN WPISY I PYTANIA</label>
       <input id="in-confirm" autocapitalize="characters" spellcheck="false" aria-describedby="reset-out">
-      <button class="no" type="submit" id="reset-btn" disabled>Usuń wszystkie wpisy testowe</button>
+      <button class="no" type="submit" id="reset-btn" disabled>Usuń wszystkie wpisy i pytania</button>
       <p class="out" id="reset-out" role="status" aria-live="polite"></p>
     </form>
   </details>
@@ -125,7 +126,7 @@ const POLL_MS = 5000;
 const API = "../api/moderacja";
 const OLD_KEY_KOD = "fnp-demo-code"; // second code of older links, no longer used
 const KEY_MOD = "fnp-demo-mod";
-const RESET_CONFIRM = "USUN WPISY";
+const RESET_CONFIRM = "USUN WPISY I PYTANIA";
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -318,7 +319,7 @@ async function decide(id, decision, onScreen = false) {
 function renderReset() {
   const known = Number.isInteger(entries);
   $("entries").textContent = known ? `${entries} ${plural(entries, "wpis", "wpisy", "wpisów")}` : "liczba wpisów nieznana";
-  $("reset-btn").textContent = `Usuń wszystkie wpisy testowe${known ? ` (${entries})` : ""}`;
+  $("reset-btn").textContent = `Usuń wszystkie wpisy${known ? ` (${entries})` : ""} i pytania`;
   $("reset-btn").disabled = resetting || $("in-confirm").value !== RESET_CONFIRM;
 }
 function resetOut(msg, err = false) {
@@ -350,10 +351,10 @@ $("reset").onsubmit = async (e) => {
     entries = 0;
     render();
     renderApproved();
-    resetOut(`Usunięto: ${d.wpisy} ${plural(d.wpisy, "wpis", "wpisy", "wpisów")}, rezerwacje limitu wpisów: ${d.wpis_requests}, rezerwacje analiz: ${d.mapa_requests}.`);
+    resetOut(`Usunięto: ${d.wpisy} ${plural(d.wpisy, "wpis", "wpisy", "wpisów")}, rezerwacje limitu wpisów: ${d.wpis_requests}, rezerwacje analiz: ${d.mapa_requests}, pytania: ${d.questions}.`);
   } catch (error) {
     // The typed confirmation stays, so the moderator can try again.
-    resetOut(`Nie udało się usunąć wpisów: ${error.message} Spróbuj ponownie.`, true);
+    resetOut(`Nie udało się usunąć danych: ${error.message} Spróbuj ponownie.`, true);
   } finally {
     resetting = false;
     renderReset();

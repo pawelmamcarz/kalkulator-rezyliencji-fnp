@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../demo/src/worker.js";
 import {
-  CAUSE_LABELS, MOD_CODE_MIN, MOD_HEADERS, RESET_CONFIRM, ROLES, ROTUNDA, STARTERS, fullSentence, handleModeracja, handleStan, handleWpis, suppressRoles, toJudgment, validateWpis,
+  CAUSE_LABELS, MOD_CODE_MIN, MOD_HEADERS, RESET_ALL_CONFIRM, RESET_CONFIRM, ROLES, ROTUNDA, STARTERS, fullSentence, handleModeracja, handleStan, handleWpis, suppressRoles, toJudgment, validateWpis,
 } from "../demo/src/rotunda.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -584,6 +584,17 @@ describe("/rotunda/api/moderacja", () => {
         .toEqual({ ok: true, deleted: { wpisy: 0, wpis_requests: 0, mapa_requests: 0 } });
     });
 
+    it("clears speaker questions only when the confirmation names them", async () => {
+      await seed();
+      env.DB.raw.prepare("INSERT INTO questions (id, question, created, sender) VALUES ('q1', 'Pytanie?', 1, 'h')").run();
+      const count = () => env.DB.raw.prepare("SELECT COUNT(*) AS n FROM questions").get().n;
+      await modPost({ action: "reset", confirm: RESET_CONFIRM });
+      expect(count()).toBe(1);
+      const res = await modPost({ action: "reset", confirm: RESET_ALL_CONFIRM });
+      expect((await res.json()).deleted).toEqual({ wpisy: 0, wpis_requests: 0, mapa_requests: 0, questions: 1 });
+      expect(count()).toBe(0);
+    });
+
     it("needs the exact confirmation, otherwise 400 and nothing is deleted", async () => {
       await seed();
       for (const confirm of [undefined, "", "usun wpisy", "USUŃ WPISY", " USUN WPISY", "USUN WPISY ", "USUN  WPISY", true, ["USUN WPISY"]]) {
@@ -855,7 +866,8 @@ describe("rotunda pages: public wording contract", () => {
 
   it("moderator page asks for the typed confirmation the Worker requires before a reset", () => {
     const html = page("moderacja/index.html");
-    expect(html).toContain(`const RESET_CONFIRM = "${RESET_CONFIRM}";`);
-    expect(html).toContain("Usuń wszystkie wpisy testowe");
+    expect(html).toContain(`const RESET_CONFIRM = "${RESET_ALL_CONFIRM}";`);
+    expect(html).toContain("Usuń wszystkie wpisy i pytania");
+    expect(html).toContain("oraz wszystkie pytania do prelegentów");
   });
 });

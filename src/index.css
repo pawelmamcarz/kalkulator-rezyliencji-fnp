@@ -73,7 +73,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* Main flow: DOM order is the phone order. From 1024 px the disc and the
    breakdown stack in the right column. Rows 1 and 4 are min-content so the
    spanning items (disc: rows 1-2, question: rows 2-3, breakdown: rows 3-5)
-   grow rows 2 and 3 only, which keeps the breakdown right under the disc. */
+   grow rows 2 and 3 only. Row 3 is flexible: the disc alone sizes row 2 and
+   the rest of the question goes to row 3, which keeps the breakdown right
+   under the disc. */
 .flow { display: flex; flex-direction: column; max-width: 680px; }
 .flow > * { min-width: 0; }
 .b-intro { padding: 18px 0 0; }
@@ -86,7 +88,7 @@ a:hover { text-decoration-thickness: 2px; }
   .flow {
     max-width: none; display: grid; column-gap: 64px; align-items: start;
     grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
-    grid-template-rows: min-content auto auto min-content auto;
+    grid-template-rows: min-content auto 1fr min-content auto;
   }
   .b-intro { grid-area: 1 / 1; padding-top: 40px; }
   .b-climate { grid-area: 2 / 1 / span 2; }

@@ -43,7 +43,7 @@ export default function Result({ valuation, params }) {
         <aside className="report-context small" aria-label="Badania Fundacji Nowe Przestrzenie">
           <h3>Co utrudnia zgłaszanie błędów?</h3>
           <p>Raport „Wychowani do milczenia” przygląda się temu, jak doświadczenia z domu i szkoły wiążą się z zabieraniem głosu w pracy.</p>
-          <p><a href="https://www.noweprzestrzenie.pl/safe-space-summit-2026#agenda">O raporcie Fundacji w programie Summit</a></p>
+          <p><a href="https://www.noweprzestrzenie.pl/safe-space-summit-2026#agenda">O raporcie Fundacji w programie Summit, który odbył się 19 listopada 2026</a></p>
         </aside>
       )}
     </section>

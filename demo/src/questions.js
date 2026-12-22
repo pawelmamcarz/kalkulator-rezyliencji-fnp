@@ -18,7 +18,7 @@ export async function questions(request, env) {
 export async function moderateQuestions(request, env) {
   if (!env.MOD_CODE || env.MOD_CODE.length < MOD_CODE_MIN || !sameCode(request.headers.get(MOD_HEADERS.mod) || "", env.MOD_CODE)) return json({ error: "Sprawdź hasło moderatora." }, 403);
   if (request.method === "GET") {
-    const { results } = await env.DB.prepare("SELECT id, question, approved FROM questions ORDER BY approved, created LIMIT 100").all();
+    const { results } = await env.DB.prepare("SELECT id, question, approved FROM questions ORDER BY approved, CASE WHEN approved = 0 THEN created ELSE -created END LIMIT 100").all();
     return json({ questions: results });
   }
   const body = await request.json().catch(() => null);
